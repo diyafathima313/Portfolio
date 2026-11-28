@@ -24,9 +24,10 @@ export function DarkPanel({ id, label, children, className = "" }: DarkPanelProp
       () => {
         gsap.fromTo(
           ".dark-panel",
-          { scale: 0.93, borderRadius: "3.5rem" },
+          { scale: 0.9, rotationX: 12, borderRadius: "3.5rem", transformPerspective: 1600 },
           {
             scale: 1,
+            rotationX: 0,
             borderRadius: "2rem",
             ease: "none",
             transformOrigin: "50% 0%",

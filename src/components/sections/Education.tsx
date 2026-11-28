@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { Award, GraduationCap, Languages } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
+import { Rise3D } from "@/components/ui/Rise3D";
 import { ScrollParallax } from "@/components/ui/ScrollParallax";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { certifications, education, languages } from "@/data/portfolio";
@@ -20,7 +21,6 @@ export function Education() {
       />
       <div className="container-x">
         <SectionHeader
-          number="06"
           label="Education & achievements"
           heading="Learning that *backs it up.*"
         />
@@ -34,15 +34,13 @@ export function Education() {
               </h3>
             </Reveal>
             <ol className="space-y-4">
-              {education.map((item, i) => (
+              {education.map((item) => (
                 <li key={item.title}>
+                  <Rise3D tilt={14}>
                   <motion.article
                     className="rounded-3xl border border-plum/10 bg-cream-soft/70 p-6 transition-colors duration-500 hover:border-plum/30 md:p-8"
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, margin: "0px 0px -60px 0px" }}
-                    transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1], delay: i * 0.06 }}
                     whileHover={{ y: -4 }}
+                    transition={{ type: "spring", stiffness: 300, damping: 24 }}
                   >
                     <p className="font-display text-sm italic text-plum">{item.period}</p>
                     <h4 className="font-display mt-3 text-2xl leading-tight md:text-3xl">
@@ -50,6 +48,7 @@ export function Education() {
                     </h4>
                     <p className="mt-2 text-base text-ink-soft">{item.institution}</p>
                   </motion.article>
+                  </Rise3D>
                 </li>
               ))}
             </ol>

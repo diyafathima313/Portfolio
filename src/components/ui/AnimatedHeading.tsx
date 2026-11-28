@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { parseWords, stripEmphasis } from "@/lib/text";
 
 type AnimatedHeadingProps = {
@@ -12,7 +12,7 @@ type AnimatedHeadingProps = {
   delay?: number;
 };
 
-/** Staggered word-by-word mask reveal on scroll (Framer Motion). */
+/** Staggered word-by-word 3D flip-up reveal on scroll (Framer Motion). */
 export function AnimatedHeading({
   text,
   as: Tag = "h2",
@@ -21,28 +21,31 @@ export function AnimatedHeading({
   delay = 0,
 }: AnimatedHeadingProps) {
   const words = parseWords(text);
+  const reduced = useReducedMotion();
   const MotionTag = motion[Tag];
 
   return (
     <MotionTag
       className={className}
+      data-scroll-heading
       aria-label={stripEmphasis(text)}
-      initial="hidden"
-      whileInView="show"
+      initial={reduced ? false : "hidden"}
+      whileInView={reduced ? undefined : "show"}
       viewport={{ once: true, margin: "0px 0px -80px 0px" }}
-      transition={{ staggerChildren: 0.04, delayChildren: delay }}
+      transition={{ staggerChildren: 0.05, delayChildren: delay }}
     >
       {words.map((word, i) => (
         <span key={`${word.text}-${i}`} aria-hidden="true">
           {i > 0 && !word.glue ? " " : null}
-          <span className="inline-block overflow-hidden align-top pb-[0.14em] -mb-[0.14em] pr-[0.06em] -mr-[0.06em]">
+          <span className="inline-block overflow-hidden align-top pb-[0.14em] -mb-[0.14em] pr-[0.06em] -mr-[0.06em] [perspective:700px]">
             <motion.span
-              className={`inline-block will-change-transform ${word.em ? emClassName : ""}`}
+              className={`inline-block origin-bottom will-change-transform ${word.em ? emClassName : ""}`}
               variants={{
-                hidden: { y: "110%" },
+                hidden: { y: "110%", rotateX: -75 },
                 show: {
                   y: "0%",
-                  transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] },
+                  rotateX: 0,
+                  transition: { duration: 0.85, ease: [0.22, 1, 0.36, 1] },
                 },
               }}
             >

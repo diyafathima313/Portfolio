@@ -5,6 +5,8 @@ import { motion } from "framer-motion";
 import { BarChart3, Calculator, HeartHandshake, Scale, Sparkles, Table2 } from "lucide-react";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { ScrollParallax } from "@/components/ui/ScrollParallax";
+import { Rise3D } from "@/components/ui/Rise3D";
+import { TiltCard } from "@/components/ui/TiltCard";
 import { skillGroups, type SkillGroup } from "@/data/portfolio";
 
 const icons: Record<SkillGroup["icon"], ReactNode> = {
@@ -79,7 +81,6 @@ export function Skills() {
       />
       <div className="container-x">
         <SectionHeader
-          number="02"
           label="Skills & technologies"
           heading="The toolkit behind the *reports.*"
           intro="Reporting, analytics, accounting and compliance skills from my CV, grouped by how I use them."
@@ -89,14 +90,9 @@ export function Skills() {
           {skillGroups.map((group, i) => {
             const { span, theme } = themes[group.id] ?? { span: "lg:col-span-4", theme: light };
             return (
-              <motion.li
-                key={group.id}
-                className={span}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "0px 0px -60px 0px" }}
-                transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1], delay: (i % 3) * 0.06 }}
-              >
+              <li key={group.id} className={span}>
+                <Rise3D className="h-full" tilt={12 + (i % 3) * 4}>
+                <TiltCard className="h-full" max={3}>
                 <motion.article
                   className={`h-full rounded-[1.75rem] p-6 md:p-8 ${theme.card}`}
                   whileHover={{ y: -4 }}
@@ -133,7 +129,9 @@ export function Skills() {
                     ))}
                   </ul>
                 </motion.article>
-              </motion.li>
+                </TiltCard>
+                </Rise3D>
+              </li>
             );
           })}
         </ul>

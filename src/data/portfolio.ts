@@ -1,3 +1,5 @@
+import { withBase } from "@/lib/basePath";
+
 /**
  * Single source of truth for every piece of content on the site.
  * All facts are taken from Diya Fathima M's CV — nothing here is invented.
@@ -11,9 +13,11 @@ export const profile = {
   location: "Kozhikode, Kerala",
   email: "diyafathimamop@gmail.com",
   linkedin: "https://linkedin.com/in/diya-fathima-m-0ab172284",
-  cv: "/Diya-Fathima-M-CV.pdf",
-  bannerImage: "/images/bannerimg.png",
-  aboutImage: "/images/aboutimg.png",
+  // TODO: replace YOUR-GITHUB-ID with the real GitHub username.
+  github: "https://github.com/YOUR-GITHUB-ID",
+  cv: withBase("/Diya-Fathima-M-CV.pdf"),
+  bannerImage: withBase("/images/banner-df.png"),
+  aboutImage: withBase("/images/aboutimg.png"),
   summary:
     "Detail-oriented BCom Professional graduate working as a Junior MIS Executive, with experience in MIS reporting, audit support and data analysis.",
   heroLine:
@@ -23,9 +27,9 @@ export const profile = {
 export const navLinks = [
   { id: "home", label: "Home" },
   { id: "about", label: "About" },
-  { id: "skills", label: "Skills" },
   { id: "experience", label: "Experience" },
   { id: "projects", label: "Projects" },
+  { id: "skills", label: "Skills" },
   { id: "contact", label: "Contact" },
 ] as const;
 
@@ -35,17 +39,12 @@ export const footerLinks = [
   { id: "contact", label: "Contact" },
 ] as const;
 
-export const marqueeItems = [
+export const expertiseItems = [
   "MIS Reporting",
   "SAP",
   "Advanced Excel",
   "Power BI",
-  "SQL",
-  "Tableau",
   "Audit Support",
-  "Reconciliation",
-  "Variance Analysis",
-  "Power Query",
 ] as const;
 
 /** `*word*` marks an italic accent. */

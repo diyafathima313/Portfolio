@@ -4,31 +4,27 @@ import { useEffect, useRef, useState } from "react";
 import {
   AnimatePresence,
   motion,
-  useMotionValueEvent,
   useScroll,
   useSpring,
 } from "framer-motion";
 import { ArrowUpRight, Download, Menu, X } from "lucide-react";
-import { useReady } from "@/components/providers/ReadyProvider";
 import { navLinks, profile } from "@/data/portfolio";
+import { ScrollSmoother, scrollToTarget } from "@/lib/gsap";
+import { useReady } from "@/components/providers/Providers";
 
 export function Navbar() {
-  const { ready } = useReady();
-  const [hidden, setHidden] = useState(false);
   const [open, setOpen] = useState(false);
+  const { ready } = useReady();
   const [active, setActive] = useState<string>("home");
   const closeRef = useRef<HTMLButtonElement>(null);
+  // Section chosen in the mobile menu; scrolled to once the menu has closed.
+  const pendingTarget = useRef<string | null>(null);
 
-  const { scrollY, scrollYProgress } = useScroll();
+  const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, {
     stiffness: 120,
     damping: 30,
     restDelta: 0.001,
-  });
-
-  useMotionValueEvent(scrollY, "change", (latest) => {
-    const previous = scrollY.getPrevious() ?? 0;
-    setHidden(latest > previous && latest > 240 && !open);
   });
 
   // Highlight the section currently in view.
@@ -52,16 +48,29 @@ export function Navbar() {
   useEffect(() => {
     if (!open) return;
     const root = document.documentElement;
+    const smoother = ScrollSmoother.get();
     root.style.overflow = "hidden";
+    smoother?.paused(true);
     closeRef.current?.focus();
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpen(false);
+      if (event.key !== "Escape") return;
+      setOpen(false);
+      closeRef.current?.focus();
     };
     window.addEventListener("keydown", onKey);
     return () => {
       root.style.overflow = "";
+      smoother?.paused(false);
       window.removeEventListener("keydown", onKey);
     };
+  }, [open]);
+
+  // Scroll only after the menu has closed and scrolling is unlocked again.
+  useEffect(() => {
+    if (open || !pendingTarget.current) return;
+    const target = document.getElementById(pendingTarget.current);
+    pendingTarget.current = null;
+    requestAnimationFrame(() => scrollToTarget(target));
   }, [open]);
 
   // Close the menu if the viewport grows past the mobile breakpoint.
@@ -82,13 +91,9 @@ export function Navbar() {
 
       <motion.header
         className="fixed inset-x-0 top-0 z-[70] px-3 pt-3 sm:px-5"
-        initial={{ y: "-130%", opacity: 0 }}
-        animate={
-          ready
-            ? { y: hidden ? "-130%" : "0%", opacity: 1 }
-            : { y: "-130%", opacity: 0 }
-        }
-        transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+        initial={{ y: -110, opacity: 0 }}
+        animate={ready ? { y: 0, opacity: 1 } : undefined}
+        transition={{ duration: 0.9, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
       >
         <nav
           aria-label="Primary"
@@ -108,9 +113,10 @@ export function Navbar() {
             >
               {profile.initials}
             </span>
-            <span className="hidden text-sm font-bold tracking-tight sm:inline">
+            <span className="hidden text-sm font-bold tracking-tight sm:inline lg:text-base">
               {profile.name}
             </span>
+            <span aria-hidden="true" className="ml-3 hidden h-7 w-px bg-plum/15 lg:block" />
           </a>
 
           <ul className="hidden items-center gap-1 md:flex">
@@ -146,7 +152,8 @@ export function Navbar() {
               className="hidden items-center gap-2 rounded-full bg-plum px-5 py-2.5 text-sm font-semibold text-cream transition-colors hover:bg-plum-deep md:inline-flex"
             >
               <Download size={15} aria-hidden="true" />
-              CV
+              <span className="hidden lg:inline">Download CV</span>
+              <span className="lg:hidden">CV</span>
             </a>
             <button
               type="button"
@@ -157,7 +164,7 @@ export function Navbar() {
               aria-controls="mobile-menu"
               aria-label={open ? "Close menu" : "Open menu"}
               onClick={() => setOpen((value) => !value)}
-              ref={open ? closeRef : undefined}
+              ref={closeRef}
             >
               {open ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
             </button>
@@ -170,7 +177,7 @@ export function Navbar() {
           <motion.div
             id="mobile-menu"
             key="mobile-menu"
-            className="on-dark fixed inset-0 z-[65] flex flex-col justify-between bg-plum-deep px-6 pb-8 pt-28 text-cream md:hidden"
+            className="on-dark fixed inset-0 z-[65] flex flex-col justify-between gap-6 overflow-y-auto bg-plum-deep px-6 pb-8 pt-28 text-cream md:hidden"
             initial={{ clipPath: "circle(0% at calc(100% - 2.25rem) 2.25rem)" }}
             animate={{ clipPath: "circle(150% at calc(100% - 2.25rem) 2.25rem)" }}
             exit={{ clipPath: "circle(0% at calc(100% - 2.25rem) 2.25rem)" }}
@@ -187,13 +194,15 @@ export function Navbar() {
                 >
                   <a
                     href={`#${link.id}`}
-                    onClick={() => setOpen(false)}
+                    onClick={(event) => {
+                      event.preventDefault();
+                      pendingTarget.current = link.id;
+                      history.replaceState(null, "", `#${link.id}`);
+                      setOpen(false);
+                    }}
                     aria-current={active === link.id ? "location" : undefined}
-                    className="font-display flex items-baseline gap-4 py-2 text-5xl leading-tight"
+                    className="font-display flex items-baseline py-2 text-4xl sm:text-5xl leading-tight"
                   >
-                    <span className="text-xs font-semibold tracking-widest text-rose">
-                      0{i + 1}
-                    </span>
                     <span className={active === link.id ? "italic text-rose" : ""}>
                       {link.label}
                     </span>

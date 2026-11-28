@@ -4,7 +4,7 @@ import { createContext, useContext, useMemo, useState, type ReactNode } from "re
 import { MotionConfig } from "framer-motion";
 
 type ReadyContextValue = {
-  /** True once the preloader has finished and the page may animate in. */
+  /** True once the preloader has lifted and the hero may animate in. */
   ready: boolean;
   setReady: (value: boolean) => void;
 };

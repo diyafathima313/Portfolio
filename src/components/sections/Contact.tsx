@@ -1,6 +1,7 @@
 import { ArrowUpRight, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { CopyEmail } from "@/components/ui/CopyEmail";
+import { GitHubIcon } from "@/components/ui/GitHubIcon";
 import { LinkedInIcon } from "@/components/ui/LinkedInIcon";
 import { DarkPanel } from "@/components/ui/DarkPanel";
 import { ScrollParallax } from "@/components/ui/ScrollParallax";
@@ -14,6 +15,13 @@ const channels = [
     value: "diya-fathima-m",
     href: profile.linkedin,
     Icon: LinkedInIcon,
+    external: true,
+  },
+  {
+    label: "GitHub",
+    value: profile.github.replace(/^https?:\/\/(www\.)?github\.com\//, ""),
+    href: profile.github,
+    Icon: GitHubIcon,
     external: true,
   },
   {
@@ -32,7 +40,6 @@ export function Contact() {
       />
       <div className="container-x relative py-16 md:py-20">
         <SectionHeader
-          number="07"
           label="Contact"
           heading="Have a report to build? *Let's talk.*"
           tone="dark"
@@ -62,7 +69,7 @@ export function Contact() {
           </Button>
         </Reveal>
 
-        <ul className="mt-10 grid gap-4 border-t border-cream/15 pt-8 md:grid-cols-2">
+        <ul className="mt-10 grid gap-4 border-t border-cream/15 pt-8 md:grid-cols-3">
           {channels.map((channel, i) => {
             const { label, value, Icon } = channel;
             const href = "href" in channel ? channel.href : undefined;

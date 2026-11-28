@@ -6,6 +6,8 @@ import { MapPin } from "lucide-react";
 import { CountUp } from "@/components/ui/CountUp";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeader } from "@/components/ui/SectionHeader";
+import { Depth } from "@/components/ui/Rise3D";
+import { TiltCard } from "@/components/ui/TiltCard";
 import { NO_REDUCED_MOTION, gsap, useIsoLayoutEffect } from "@/lib/gsap";
 import { parseWords } from "@/lib/text";
 import {
@@ -66,7 +68,7 @@ export function About() {
       className="section-y relative"
     >
       <div className="container-x">
-        <SectionHeader number="01" label="About" heading="Numbers, made *clear.*" />
+        <SectionHeader label="About" heading="Numbers, made *clear.*" />
 
         <div className="mt-12 grid gap-10 lg:mt-16 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-7">
@@ -106,7 +108,8 @@ export function About() {
           </div>
 
           <div className="lg:col-span-5">
-            <div className="mx-auto max-w-[24rem] lg:max-w-none">
+            <Depth speed={0.9} className="mx-auto max-w-[24rem] lg:max-w-none">
+              <TiltCard max={6}>
               <Image
                 src={profile.aboutImage}
                 alt={`${profile.name}, close portrait`}
@@ -116,11 +119,12 @@ export function About() {
                 sizes="(min-width: 1024px) 38vw, 24rem"
                 className="h-auto w-full object-contain"
               />
+              </TiltCard>
               <p className="mt-4 flex items-center gap-2 text-sm font-semibold text-ink-soft">
                 <MapPin size={15} className="text-plum" aria-hidden="true" />
                 Based in {profile.location}, India
               </p>
-            </div>
+            </Depth>
           </div>
         </div>
 
@@ -128,6 +132,7 @@ export function About() {
           {strengths.map((strength, i) => (
             <li key={strength.title}>
               <Reveal delay={i * 0.08} className="h-full">
+                <TiltCard className="h-full" max={5}>
                 <article className="group h-full rounded-3xl border border-plum/10 bg-cream-soft/70 p-6 transition-all duration-500 hover:-translate-y-1 hover:border-plum/30 hover:bg-cream-soft hover:shadow-[0_24px_50px_-30px_rgba(58,18,38,0.45)]">
                   <span className="font-display text-sm italic text-rose" aria-hidden="true">
                     0{i + 1}
@@ -135,6 +140,7 @@ export function About() {
                   <h3 className="font-display mt-4 text-2xl leading-tight">{strength.title}</h3>
                   <p className="mt-3 text-sm leading-relaxed text-ink-soft">{strength.text}</p>
                 </article>
+                </TiltCard>
               </Reveal>
             </li>
           ))}

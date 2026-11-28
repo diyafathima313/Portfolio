@@ -1,4 +1,5 @@
 import { Mail } from "lucide-react";
+import { GitHubIcon } from "@/components/ui/GitHubIcon";
 import { LinkedInIcon } from "@/components/ui/LinkedInIcon";
 import { Wordmark } from "@/components/ui/Wordmark";
 import { footerLinks, profile } from "@/data/portfolio";
@@ -6,6 +7,7 @@ import { footerLinks, profile } from "@/data/portfolio";
 const socials = [
   { label: "Email", href: `mailto:${profile.email}`, Icon: Mail },
   { label: "LinkedIn", href: profile.linkedin, Icon: LinkedInIcon, external: true },
+  { label: "GitHub", href: profile.github, Icon: GitHubIcon, external: true },
 ] as const;
 
 export function Footer() {

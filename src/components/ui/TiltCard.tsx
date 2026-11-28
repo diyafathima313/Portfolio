@@ -42,7 +42,7 @@ export function TiltCard({ children, max = 4, className = "" }: TiltCardProps) {
 
   return (
     <div className={className} style={{ perspective: 1200 }}>
-      <div ref={ref} style={{ transformStyle: "preserve-3d" }}>
+      <div ref={ref} className="h-full" style={{ transformStyle: "preserve-3d" }}>
         {children}
       </div>
     </div>

@@ -7,11 +7,13 @@ import { DarkPanel } from "@/components/ui/DarkPanel";
 import { Reveal } from "@/components/ui/Reveal";
 import { ScrollParallax } from "@/components/ui/ScrollParallax";
 import { SectionHeader } from "@/components/ui/SectionHeader";
-import { NO_REDUCED_MOTION, gsap, useIsoLayoutEffect } from "@/lib/gsap";
+import { NO_REDUCED_MOTION, ScrollTrigger, gsap, useIsoLayoutEffect } from "@/lib/gsap";
 import { experience } from "@/data/portfolio";
 
 export function Experience() {
   const track = useRef<HTMLDivElement>(null);
+  const grid = useRef<HTMLDivElement>(null);
+  const aside = useRef<HTMLDivElement>(null);
 
   // The timeline rule fills in as the role is read (GSAP ScrollTrigger).
   useIsoLayoutEffect(() => {
@@ -37,6 +39,23 @@ export function Experience() {
       },
       track,
     );
+
+    // Desktop: keep the heading in view while the role is read. A pin replaces
+    // CSS sticky, which cannot work inside the ScrollSmoother container.
+    mm.add(`${NO_REDUCED_MOTION} and (min-width: 1024px)`, () => {
+      const heading = aside.current;
+      if (!heading || !grid.current) return;
+      const top = 128;
+      ScrollTrigger.create({
+        trigger: grid.current,
+        start: `top ${top}px`,
+        end: () => `bottom ${top + heading.offsetHeight}px`,
+        pin: heading,
+        pinSpacing: false,
+        invalidateOnRefresh: true,
+      });
+    });
+
     return () => mm.revert();
   }, []);
 
@@ -48,14 +67,14 @@ export function Experience() {
           className="pointer-events-none absolute -right-40 -top-40 h-[36rem] w-[36rem] rounded-full bg-[radial-gradient(circle,rgba(222,113,120,0.18),transparent_65%)]"
         />
         <div className="container-x relative py-16 md:py-20">
-          <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
+          <div ref={grid} className="grid gap-10 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-4">
-              <div className="lg:sticky lg:top-32">
+              <div ref={aside} className="lg:sticky lg:top-32">
                 <SectionHeader
-                  number="04"
                   label="Experience"
                   heading="Where the work *happens.*"
                   tone="dark"
+                  drift={false}
                   intro="My current role, in my own words — every responsibility below comes straight from my CV."
                 />
               </div>

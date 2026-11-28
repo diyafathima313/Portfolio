@@ -1,7 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
-import { Providers } from "@/components/providers/ReadyProvider";
+import { Providers } from "@/components/providers/Providers";
 import { profile } from "@/data/portfolio";
+import { withBase } from "@/lib/basePath";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 
@@ -36,7 +37,7 @@ export const metadata: Metadata = {
     locale: "en_IN",
     images: [
       {
-        url: "/images/og.jpg",
+        url: withBase("/images/og.jpg"),
         width: 800,
         height: 800,
         alt: `Portrait of ${profile.name}`,
@@ -47,7 +48,7 @@ export const metadata: Metadata = {
     card: "summary",
     title,
     description,
-    images: ["/images/og.jpg"],
+    images: [withBase("/images/og.jpg")],
   },
 };
 
@@ -73,7 +74,7 @@ const personJsonLd = {
     "@type": "CollegeOrUniversity",
     name: "St. Joseph's College (Autonomous), Devagiri",
   },
-  sameAs: [profile.linkedin],
+  sameAs: [profile.linkedin, profile.github],
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -81,7 +82,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className="antialiased">
       <head>
         <noscript>
-          <style>{"[data-preloader]{display:none!important}"}</style>
+          <style>{"[data-preloader]{display:none!important}header{opacity:1!important;transform:none!important}[data-scroll-heading] span{transform:none!important}"}</style>
         </noscript>
         <script
           type="application/ld+json"
