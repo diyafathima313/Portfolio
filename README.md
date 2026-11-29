@@ -37,8 +37,8 @@ Edit the GitHub profile link in `src/data/portfolio.ts`.
 - `public/images/aboutimg.png` — About section portrait.
 - `public/images/og.jpg` — social preview image. `public/Diya-Fathima-M-CV.pdf` — downloadable CV.
 
-## Animation split
+## Animation
 
 - **Framer Motion:** navigation active indicator, mobile menu, staggered scroll headings, project card reveals and parallax, button interactions.
-- **GSAP:** scroll-driven portrait parallax, shared scroll reveals, scroll-scrubbed About statement, count-up numbers, scroll reveals in the "How I work" section, 3D card tilt, timeline progress, dark-panel transitions, footer wordmark.
+- **GSAP:** hero waves and ambient lights, scroll-driven hero and footer parallax, shared scroll reveals, scroll-scrubbed About statement, count-up numbers, scroll reveals in the "How I work" section, 3D card tilt, timeline progress, dark-panel transitions, footer wordmark.
 - Scroll parallax uses the system reduced-motion preference. Shared GSAP background layers use `ScrollParallax`, and Framer Motion is configured in `Providers`.

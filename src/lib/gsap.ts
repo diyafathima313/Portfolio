@@ -35,6 +35,6 @@ export function scrollToTarget(target: HTMLElement | null) {
     return;
   }
 
-  if (toTop) window.scrollTo({ top: 0, behavior: "smooth" });
-  else target.scrollIntoView({ behavior: "smooth", block: "start" });
+  if (toTop) window.scrollTo({ top: 0, behavior: "auto" });
+  else target.scrollIntoView({ behavior: "auto", block: "start" });
 }

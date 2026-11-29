@@ -27,8 +27,8 @@ export function Wordmark() {
   }, []);
 
   return (
-    <div ref={root} className="container-x overflow-hidden pt-16 md:pt-24" aria-hidden="true">
-      <p className="font-display select-none whitespace-nowrap text-center text-[clamp(2rem,10.2vw,9.5rem)] italic leading-[0.95] tracking-[-0.04em] text-plum/90">
+    <div ref={root} className="container-x overflow-hidden pb-6 pt-10 md:pb-8 md:pt-14" aria-hidden="true">
+      <p className="font-display select-none whitespace-nowrap text-center text-[clamp(1.7rem,9.8vw,8.5rem)] italic leading-[0.95] tracking-[-0.04em] text-plum/80">
         {profile.name.split("").map((char, i) => (
           <span key={i} className="inline-block overflow-hidden pb-[0.12em] -mb-[0.12em] pr-[0.02em]">
             <span className="wordmark-letter inline-block">{char === " " ? " " : char}</span>

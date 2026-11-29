@@ -13,7 +13,7 @@ export function ScrollParallax({ className, distance = 14 }: ScrollParallaxProps
 
   useIsoLayoutEffect(() => {
     const element = layer.current;
-    const section = element?.closest("section");
+    const section = element?.closest("section, footer");
     if (!element || !section) return;
 
     const media = gsap.matchMedia();
