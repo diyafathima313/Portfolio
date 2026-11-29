@@ -24,7 +24,7 @@ The workflow sets `NEXT_PUBLIC_BASE_PATH` (e.g. `/df` for `https://<user>.github
 from `src/lib/basePath.ts` so they keep working under that sub-path. With a custom domain the base
 path is empty and nothing needs changing.
 
-GitHub link: set `profile.github` in `src/data/portfolio.ts`.
+Edit the GitHub profile link in `src/data/portfolio.ts`.
 
 ## Where things live
 
@@ -40,5 +40,5 @@ GitHub link: set `profile.github` in `src/data/portfolio.ts`.
 ## Animation split
 
 - **Framer Motion:** navigation active indicator, mobile menu, staggered scroll headings, project card reveals and parallax, button interactions.
-- **GSAP:** hero intro timeline and portrait reveal, scroll parallax, shared scroll reveals, scroll-scrubbed About statement, count-up numbers, scroll reveals in the "How I work" section, 3D card tilt, timeline progress, dark-panel transitions, footer wordmark.
+- **GSAP:** scroll-driven portrait parallax, shared scroll reveals, scroll-scrubbed About statement, count-up numbers, scroll reveals in the "How I work" section, 3D card tilt, timeline progress, dark-panel transitions, footer wordmark.
 - Scroll parallax uses the system reduced-motion preference. Shared GSAP background layers use `ScrollParallax`, and Framer Motion is configured in `Providers`.

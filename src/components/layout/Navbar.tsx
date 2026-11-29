@@ -10,11 +10,9 @@ import {
 import { ArrowUpRight, Download, Menu, X } from "lucide-react";
 import { navLinks, profile } from "@/data/portfolio";
 import { ScrollSmoother, scrollToTarget } from "@/lib/gsap";
-import { useReady } from "@/components/providers/Providers";
 
 export function Navbar() {
   const [open, setOpen] = useState(false);
-  const { ready } = useReady();
   const [active, setActive] = useState<string>("home");
   const closeRef = useRef<HTMLButtonElement>(null);
   // Section chosen in the mobile menu; scrolled to once the menu has closed.
@@ -89,12 +87,7 @@ export function Navbar() {
         style={{ scaleX: progress }}
       />
 
-      <motion.header
-        className="fixed inset-x-0 top-0 z-[70] px-3 pt-3 sm:px-5"
-        initial={{ y: -110, opacity: 0 }}
-        animate={ready ? { y: 0, opacity: 1 } : undefined}
-        transition={{ duration: 0.9, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
-      >
+      <header className="fixed inset-x-0 top-0 z-[70] px-3 pt-3 sm:px-5">
         <nav
           aria-label="Primary"
           className={`mx-auto flex max-w-[80rem] items-center justify-between rounded-full border py-2 pl-2 pr-2 shadow-[0_8px_30px_-14px_rgba(58,18,38,0.35)] backdrop-blur-xl transition-colors duration-500 md:pl-3 ${
@@ -170,7 +163,7 @@ export function Navbar() {
             </button>
           </div>
         </nav>
-      </motion.header>
+      </header>
 
       <AnimatePresence>
         {open ? (

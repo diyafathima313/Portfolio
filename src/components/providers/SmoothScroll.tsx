@@ -27,8 +27,6 @@ function SmootherInit() {
         effects: true,
       });
       root.classList.add("has-smoother");
-      // Hold the page still while the loading screen is up; it releases this.
-      if (document.querySelector("[data-preloader]")) smoother.paused(true);
 
       return () => {
         smoother.kill();

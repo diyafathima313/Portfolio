@@ -82,7 +82,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className="antialiased">
       <head>
         <noscript>
-          <style>{"[data-preloader]{display:none!important}header{opacity:1!important;transform:none!important}[data-scroll-heading] span{transform:none!important}"}</style>
+          <style>{"[data-scroll-heading] span{transform:none!important}"}</style>
         </noscript>
         <script
           type="application/ld+json"

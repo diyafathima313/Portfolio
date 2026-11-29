@@ -13,8 +13,7 @@ export const profile = {
   location: "Kozhikode, Kerala",
   email: "diyafathimamop@gmail.com",
   linkedin: "https://linkedin.com/in/diya-fathima-m-0ab172284",
-  // TODO: replace YOUR-GITHUB-ID with the real GitHub username.
-  github: "https://github.com/YOUR-GITHUB-ID",
+  github: "https://github.com/diyafatmae",
   cv: withBase("/Diya-Fathima-M-CV.pdf"),
   bannerImage: withBase("/images/banner-df.png"),
   aboutImage: withBase("/images/aboutimg.png"),

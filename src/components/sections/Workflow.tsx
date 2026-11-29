@@ -135,7 +135,7 @@ export function Workflow() {
                 <span className="workflow-progress block h-full origin-left rounded-full bg-gradient-to-r from-plum via-rose to-peach" />
               </div>
               <p className="mt-4 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-ink-soft">
-                Keep scrolling <ArrowRight size={14} className="text-plum motion-safe:animate-pulse" />
+                Keep scrolling <ArrowRight size={14} className="text-plum" />
               </p>
             </div>
           </div>

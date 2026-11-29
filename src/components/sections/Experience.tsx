@@ -97,7 +97,6 @@ export function Experience() {
                       aria-hidden="true"
                       className="absolute -left-8 top-1.5 flex h-4 w-4 items-center justify-center md:-left-14 md:h-[1.9rem] md:w-[1.9rem]"
                     >
-                      <span className="absolute inline-flex h-full w-full rounded-full bg-rose/40 motion-safe:animate-ping" />
                       <span className="relative inline-flex h-3 w-3 rounded-full bg-rose md:h-4 md:w-4" />
                     </span>
 

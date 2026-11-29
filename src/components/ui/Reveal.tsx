@@ -19,6 +19,7 @@ export function Reveal({ children, className, delay = 0, y = 20 }: RevealProps) 
 
     const media = gsap.matchMedia();
     media.add(NO_REDUCED_MOTION, () => {
+      if (element.getBoundingClientRect().top < window.innerHeight) return;
       gsap.fromTo(
         element,
         { opacity: 0, y },
