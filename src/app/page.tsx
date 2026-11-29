@@ -1,6 +1,7 @@
 import { ScrollTop } from "@/components/ui/ScrollTop";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
+import { Preloader } from "@/components/layout/Preloader";
 import { SectionRail } from "@/components/layout/SectionRail";
 import { SiteBackground } from "@/components/layout/SiteBackground";
 import { SmoothScroll } from "@/components/providers/SmoothScroll";
@@ -25,6 +26,7 @@ export default function Home() {
       </a>
       {/* Fixed UI stays outside the smooth-scroll wrapper. */}
       <SiteBackground />
+      <Preloader />
       <Navbar />
       <SectionRail />
       <ScrollTop />

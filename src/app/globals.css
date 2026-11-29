@@ -174,3 +174,18 @@ body::after {
   85% { opacity: 0.8; }
   100% { transform: translate3d(var(--drift, 20px), -70vh, 0) scale(1); opacity: 0; }
 }
+
+/* Let the page through if hydration stalls or the visitor navigates by keyboard. */
+.portfolio-loader {
+  animation: loader-failsafe 2s step-end forwards;
+}
+
+body:has(:focus-visible) .portfolio-loader {
+  visibility: hidden;
+}
+
+@keyframes loader-failsafe {
+  to {
+    visibility: hidden;
+  }
+}

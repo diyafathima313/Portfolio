@@ -30,7 +30,7 @@ Edit the GitHub profile link in `src/data/portfolio.ts`.
 
 - `src/data/portfolio.ts` — every piece of content (taken from the CV). Edit here to update the site.
 - `src/components/sections/` — Hero, ExpertiseStrip, About, Projects, Experience, Skills, Workflow, Education, Contact.
-- `src/components/layout/` — Navbar and Footer.
+- `src/components/layout/` — Navbar, Preloader and Footer.
 - `src/components/ui/` — shared building blocks (Reveal, AnimatedHeading, Button, DarkPanel, …).
 - `src/lib/gsap.ts` — GSAP (ScrollTrigger, ScrollSmoother) registration, smooth anchor scrolling and the reduced-motion media query.
 - `public/images/banner-df.png` — hero banner portrait.
@@ -39,6 +39,6 @@ Edit the GitHub profile link in `src/data/portfolio.ts`.
 
 ## Animation
 
-- **Framer Motion:** navigation active indicator, mobile menu, staggered scroll headings, project card reveals and parallax, button interactions.
+- **Framer Motion:** loading progress and fade, navigation active indicator, mobile menu, staggered scroll headings, project card reveals and parallax, button interactions.
 - **GSAP:** hero waves and ambient lights, scroll-driven hero and footer parallax, shared scroll reveals, scroll-scrubbed About statement, count-up numbers, scroll reveals in the "How I work" section, 3D card tilt, timeline progress, dark-panel transitions, footer wordmark.
 - Scroll parallax uses the system reduced-motion preference. Shared GSAP background layers use `ScrollParallax`, and Framer Motion is configured in `Providers`.
