@@ -36,7 +36,7 @@ jobs:
       - name: Build static site
         run: npm run build
         env:
-          # e.g. "/df" for https://<user>.github.io/df/, empty for a custom domain.
+          # e.g. "/Portfolio" for https://diyafathima313.github.io/Portfolio/, empty for a custom domain.
           NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
           # Origin only; image paths already include the base path.
           NEXT_PUBLIC_SITE_URL: ${{ steps.pages.outputs.origin }}

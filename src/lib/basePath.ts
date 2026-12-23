@@ -1,6 +1,6 @@
 /**
- * Sub-path the site is served from, e.g. "/df" on GitHub Pages
- * (https://<user>.github.io/df/). Empty for a custom domain or local dev.
+ * Sub-path the site is served from, e.g. "/Portfolio" on GitHub Pages
+ * (https://diyafathima313.github.io/Portfolio/). Empty for a custom domain or local dev.
  * Set at build time by the deploy workflow; see next.config.ts.
  */
 export const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
